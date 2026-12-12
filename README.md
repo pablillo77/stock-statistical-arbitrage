@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/29819202/README.md)
 # Stock Anomaly Detection with PCA (Statistical Arbitrage)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pablillo77/stock-statistical-arbitrage/blob/main/Stock_anomalies_detection_with_PCA_teaching.ipynb)
@@ -22,6 +21,16 @@ Built as a decision-support and teaching tool. The notebook is written to be rea
 9. **News check.** The factor model is blind to news. Any name firing a signal or moving over 3% today is cross-checked against recent headlines, so **event-driven repricings are distinguished from genuine statistical dislocations** (a repricing has no reason to revert).
 10. **Optional logging.** Append the daily watchlist to a CSV to review, weeks later, how signals actually played out.
 
+## Example output
+
+Accumulated residuals for the top candidates in a July 2026 run (dashed line = mean, dotted lines = signal thresholds):
+
+![Accumulated residual paths for the top candidates](docs/residual_paths.png)
+
+Stocks in the space of the first three factors, colored by sector. Sectors separate, which is a sanity check that the factors are meaningful:
+
+![Stocks plotted on the first three principal components](docs/factor_space_3d.png)
+
 ## Tech stack
 
 Python, NumPy, pandas, scikit-learn, SciPy, Matplotlib, yfinance.
@@ -29,6 +38,13 @@ Python, NumPy, pandas, scikit-learn, SciPy, Matplotlib, yfinance.
 ## Run it
 
 Click the **Open in Colab** badge above. It installs dependencies and runs end to end, no local setup.
+
+To run locally:
+
+```bash
+pip install -r requirements.txt
+jupyter notebook Stock_anomalies_detection_with_PCA_teaching.ipynb
+```
 
 ## Disclaimer
 
